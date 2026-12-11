@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop · Save My Beach</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E2A36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SMB Shop">
+<style>
+:root{--dark:#0E2A36;--teal:#167A6B;--coral:#F08A4B;--coral-d:#B4531A;--light:#F7FBFA;--body:#3C5560;--soft:#D3E4E2;--red:#C8362C;--amber:#D98A1A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+html[dir=rtl] body{font-family:"Segoe UI",Tahoma,"Geeza Pro","Noto Naskh Arabic",-apple-system,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#CFE8EA 0%,#E4F1EC 55%,#F6E2BD 100%) fixed;color:var(--dark)}
+header{position:sticky;top:0;z-index:1001;background:linear-gradient(120deg,#0E2A36,#16394A 60%,#1C5A62);color:#fff;box-shadow:0 4px 18px rgba(14,42,54,.25);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1}
+header .logo{width:36px;height:36px;border-radius:11px;background:var(--coral);display:grid;place-items:center;font-size:20px;flex:none}
+header small{display:block;font-weight:500;font-size:12px;opacity:.75}
+header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:700;font-family:inherit;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(14,42,54,.12)}
+h2{margin:0 0 6px;font-size:21px} h3{margin:0 0 4px;font-size:17px}
+p{color:var(--body);line-height:1.45;margin:6px 0}
+.muted{color:var(--body);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:14px;font-size:16.5px;font-weight:700;background:var(--dark);color:#fff;margin-top:10px;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.coral{background:var(--coral);color:#22140a} .btn.red{background:var(--red)} .btn.teal{background:var(--teal)}
+.btn.ghost{background:transparent;color:var(--dark);border:2px solid var(--soft)}
+.btn.sm{padding:9px 12px;font-size:14px;width:auto;margin:0;border-radius:10px}
+.btn:disabled{opacity:.45}
+.row>.btn{min-height:54px}
+.row{display:flex;gap:8px;align-items:center} .row>*{flex:1}
+input,select{width:100%;font-size:17px;padding:12px;border:1.5px solid var(--soft);border-radius:12px;margin-top:6px;font-family:inherit;background:#fff;color:var(--dark)}
+label{font-size:13.5px;font-weight:700;color:var(--body);display:block;margin-top:10px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border-radius:20px;padding:16px 14px;box-shadow:0 8px 24px rgba(14,42,54,.12);border:0;text-align:start;font-family:inherit;cursor:pointer;position:relative;min-height:120px}
+.tile .ic{font-size:28px;width:54px;height:54px;border-radius:16px;display:grid;place-items:center}
+.tile.wide{grid-column:1/-1;min-height:0;display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#16394A,#1C5A62);color:#fff}
+.tile.wide b{color:#fff!important} .tile.wide span{color:#D8F1EC!important} .tile.wide .ic{background:rgba(255,255,255,.16)}
+.t-bin .ic{background:#DDF2EC} .t-alert .ic{background:#FBE1DE} .t-ead .ic{background:#E3ECFA} .t-shop .ic{background:#FDE7D6}
+.t-bin{border-bottom:5px solid var(--teal)} .t-alert{border-bottom:5px solid var(--red)} .t-ead{border-bottom:5px solid #1D4E89} .t-shop{border-bottom:5px solid var(--coral)}
+.tile:active{transform:scale(.98)}
+.hello{background:linear-gradient(120deg,#167A6B,#1C8A8A);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:0 10px 26px rgba(22,122,107,.3)}
+.hello h2{color:#fff;margin:0} .hello p{color:#D8F1EC;margin:4px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 4px;text-align:center} .stats b{display:block;font-size:22px} .stats span{font-size:12px;color:#D8F1EC}
+.tile b{display:block;font-size:17px;margin-top:8px;color:var(--dark)} .tile span{font-size:13px;color:var(--body)}
+.tile .badge{position:absolute;top:12px;inset-inline-end:12px;background:var(--red);color:#fff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:800;font-size:14px;padding:0 7px}
+.gps{display:flex;align-items:center;gap:12px;background:var(--light);border-radius:14px;padding:12px;margin-top:8px}
+.dot{width:14px;height:14px;border-radius:50%;background:#B8C9CC;flex:none} .dot.ok{background:#21B07A} .dot.mid{background:#E4C04A}
+.photo{width:100%;border-radius:14px;display:block;max-height:280px;object-fit:cover;margin:8px 0;background:var(--light)}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--light);flex:none}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #E5EFEE;cursor:default} .item:first-child{border-top:0} .item>div{flex:1;min-width:0}
+.pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:800}
+.p-urgent{background:#FBE1DE;color:var(--red)} .p-high{background:#FCEBD2;color:#8A4F06} .p-done{background:#DDF2EC;color:var(--teal)} .p-ead{background:#E3ECFA;color:#1D4E89} .p-grey{background:#E6ECEF;color:#3C5560} .p-demo{background:#6b7280;color:#fff}
+.alert{border-inline-start:6px solid var(--amber)} .alert.urgent{border-inline-start-color:var(--red)} .alert.done{opacity:.6;border-inline-start-color:var(--teal)}
+.sev{display:flex;gap:4px;margin:8px 0}.sev i{flex:1;height:10px;border-radius:5px;background:#E1EAEA}.sev i.on{background:var(--red)}
+ul{margin:6px 0;padding-inline-start:20px;color:var(--body);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span,.chips button{background:var(--light);border:1.5px solid var(--soft);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;font-family:inherit;color:var(--dark);cursor:pointer}
+.chips button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:3000;max-width:90%}
+.hidden{display:none!important}
+textarea{width:100%;font-family:inherit;font-size:15px;padding:10px;border:1.5px solid var(--soft);border-radius:12px;min-height:150px}
+.install{background:linear-gradient(120deg,#FFF1E4,#FDE7D6);border:2px solid #F6C9A6}
+.install h3{display:flex;align-items:center;gap:8px}
+.istep{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px;color:var(--body)} .istep i{font-style:normal;font-size:22px}
+.demo{display:flex;align-items:center;gap:10px;background:var(--light);border:2px dashed #B9D3D0;border-radius:14px;padding:10px 12px;margin-top:12px}
+.demo b{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:2px}
+.demobar{background:#374151;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:700;font-size:14px}
+#map{height:62vh;min-height:360px;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(14,42,54,.12)}
+.mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.mk.urgent{background:#C8362C} .mk.high{background:#E0892A} .mk.done{background:#167A6B} .mk.grey{background:#8A9AA0} .mk.clean{background:#21B07A} .mk.shop{background:#F08A4B}
+.leaflet-popup-content{margin:10px 12px;min-width:210px;font-family:inherit}
+.pop img{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin:6px 0;background:#eef}
+.pop .two{display:grid;grid-template-columns:1fr 1fr;gap:6px} .pop .two img{height:90px}
+.pop small{color:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--body);margin-top:8px} .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
+
+/* v29 look */
+@font-face{font-family:"Reem Kufi";font-weight:600;font-display:swap;src:url("fonts/reem-kufi-arabic-600-normal.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E}
+@font-face{font-family:"Reem Kufi";font-weight:600;font-display:swap;src:url("fonts/reem-kufi-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212}
+@font-face{font-family:"Reem Kufi";font-weight:700;font-display:swap;src:url("fonts/reem-kufi-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E}
+@font-face{font-family:"Reem Kufi";font-weight:700;font-display:swap;src:url("fonts/reem-kufi-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212}
+@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url("fonts/readex-pro-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E}
+@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url("fonts/readex-pro-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212}
+@font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url("fonts/readex-pro-arabic-500-normal.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E}
+@font-face{font-family:"Readex Pro";font-weight:500;font-display:swap;src:url("fonts/readex-pro-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url("fonts/readex-pro-arabic-600-normal.woff2") format("woff2");unicode-range:U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url("fonts/readex-pro-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212}
+:root{--dark:#0F3A44;--teal:#1E6E6E;--coral:#1E6E6E;--light:#F3F6F5;--body:#4A6068;--soft:#DCE5E3;--red:#B8372B;--amber:#C27A1A;font-family:"Readex Pro",-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{background:#F2F5F3}
+html[dir=rtl] body{font-family:"Readex Pro",Tahoma,sans-serif}
+h1,h2,h3,.tile b,.stats b{font-family:"Reem Kufi","Readex Pro",Tahoma,sans-serif}
+header{background:var(--dark)} header .logo{background:#fff;color:var(--dark)}
+.card,.tile{border:1px solid var(--soft);box-shadow:0 1px 2px rgba(15,58,68,.06),0 6px 18px rgba(15,58,68,.07);border-radius:16px}
+.btn{border-radius:12px;font-weight:600} .btn.coral{background:var(--teal);color:#fff}
+.hello{background:var(--dark);box-shadow:none}
+.tile.wide{background:var(--teal)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;color:var(--teal)}
+.ics{display:inline!important;background:none!important;border:0!important;padding:0!important;margin:0!important;border-radius:0!important;font:inherit!important;color:inherit}
+.btn .ic,header .ic,.hello .ic,.tile.wide .ic,.pill .ic,.chips button.on .ic,.demobar .ic{color:currentColor}
+.tile .ic .ic,.tile .ic svg.ic{width:28px;height:28px}
+.mk .ic{color:#fff;width:60%;height:60%}
+.ic.star{color:#B8862B;fill:#B8862B} .ic.danger{color:var(--red)} .ic.warn{color:var(--amber)} .ic.ok{color:#2E7D55}
+
+.segtabs{display:flex;gap:6px;background:var(--light);border:1px solid var(--soft);border-radius:12px;padding:4px;margin:12px 0 6px}
+.segtabs button{flex:1;border:0;border-radius:9px;padding:10px 4px;font-weight:600;font-size:14px;font-family:inherit;background:transparent;color:var(--body);cursor:pointer}
+.segtabs button.on{background:var(--dark);color:#fff}
+.mine{background:#E7F3EF;color:#1E5E4E;border-radius:10px;padding:8px 12px;margin-top:8px;font-weight:600;font-size:14px}
+
+.bot h3{margin-bottom:8px}
+.botlog{max-height:300px;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:var(--light);border:1px solid var(--soft);border-radius:12px;padding:10px}
+.bb{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.4}
+.bb.bot{background:#fff;border:1px solid var(--soft);align-self:flex-start;border-end-start-radius:4px}
+.bb.me{background:var(--dark);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+.bb.me img{display:block;max-width:180px;max-height:180px;border-radius:8px}
+.bb.think{color:var(--body);letter-spacing:3px}
+.botbar{display:flex;gap:8px;align-items:center;margin-top:8px} .botbar input{margin:0;flex:1;min-width:0} .botbar .btn{flex:none}
+.botcam{font-size:20px;padding:8px 12px!important;cursor:pointer}
+
+.qrsheet{position:fixed;inset:0;background:rgba(10,30,40,.6);display:flex;align-items:center;justify-content:center;z-index:3000;padding:16px}
+.qrcard{max-width:420px;width:100%}
+.sticker{border:3px solid var(--dark);border-radius:18px;padding:16px;text-align:center;background:#fff}
+.stk-top{font-weight:700;font-size:16px;color:var(--dark)} .stk-qr svg{width:100%;max-width:300px;height:auto;display:block;margin:8px auto}
+.stk-name{font-family:"Reem Kufi","Readex Pro",sans-serif;font-size:30px;font-weight:700;color:var(--dark)}
+.stk-help{font-size:14px;color:var(--body);margin-top:4px}
+@media print{body *{visibility:hidden} #sticker,#sticker *{visibility:visible} #sticker{position:fixed;left:0;top:0;width:9cm} .noprint{display:none!important}}
+
+.ostat{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--light)}
+.ostat.new{background:#FBE1DE;color:var(--red)} .ostat.accepted,.ostat.onway,.ostat.ready{background:#FDF0D8;color:#8A5A12} .ostat.done{background:#DDF2EC;color:var(--teal)}
+.order{border-left:5px solid var(--teal);padding-left:12px;margin:14px 0} [dir=rtl] .order{border-left:0;border-right:5px solid var(--teal);padding-left:0;padding-right:12px}
+.order.new{border-color:var(--red)} .order .row .btn{margin-top:8px}
+.big{font-size:26px;font-weight:800;letter-spacing:3px;color:var(--dark)}
+.draft{display:grid;grid-template-columns:1fr 90px 34px;gap:6px;align-items:center;margin:6px 0} .draft input{margin:0}
+.card .stats b{color:var(--dark)} .card .stats span{color:var(--body);opacity:.8}
+.tabs3{display:flex;gap:6px;margin:0 0 12px} .tabs3 button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--line,#dfe6e6);background:#fff;font:inherit;font-weight:700;color:var(--dark)} .tabs3 button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+</style>
+<body>
+<header><div class="logo">🏪</div><h1><span id="appName">Shop</span><small id="shopName">Save My Beach</small></h1>
+  <button id="langBtn" onclick="toggleLang()">ع</button><button id="outBtn" class="hidden" onclick="logout()">🚪</button></header>
+<main id="main"></main>
+<script>
+"use strict";
+// ================= SETTINGS =================
+const API_URL = "https://savemybeach.medhanitgeda41.workers.dev";   // same server as the visitor and guard sites
+// ============================================
+const $ = s => document.querySelector(s), main = $("#main");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+
+// ---------- line icons instead of emoji (Lucide icons, ISC licence) ----------
+const ICON_SVG = {"🔳": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" />", "⭐": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />", "📷": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />", "♻": "<path d=\"M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5\" /> <path d=\"M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12\" /> <path d=\"m14 16-3 3 3 3\" /> <path d=\"M8.293 13.596 7.196 9.5 3.1 10.598\" /> <path d=\"m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843\" /> <path d=\"m13.378 9.633 4.096 1.098 1.097-4.096\" />", "🗑": "<path d=\"M10 11v6\" /> <path d=\"M14 11v6\" /> <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /> <path d=\"M3 6h18\" /> <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "📍": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />", "🏖": "<path d=\"M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4\" /> <path d=\"M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3\" /> <path d=\"M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35\" /> <path d=\"M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14\" />", "🎁": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "🤖": "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />", "🥤": "<path d=\"m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8\" /> <path d=\"M5 8h14\" /> <path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\" /> <path d=\"m12 8 1-6h2\" />", "🔒": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "🛟": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m4.93 4.93 4.24 4.24\" /> <path d=\"m14.83 9.17 4.24-4.24\" /> <path d=\"m14.83 14.83 4.24 4.24\" /> <path d=\"m9.17 14.83-4.24 4.24\" /> <circle cx=\"12\" cy=\"12\" r=\"4\" />", "✅": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />", "🧭": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />", "🏪": "<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" /> <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" /> <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />", "🚨": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /> <path d=\"M21 12h1\" /> <path d=\"M18.5 4.5 18 5\" /> <path d=\"M2 12h1\" /> <path d=\"M12 2v1\" /> <path d=\"m4.929 4.929.707.707\" /> <path d=\"M12 12v6\" />", "🛍": "<path d=\"M16 10a4 4 0 0 1-8 0\" /> <path d=\"M3.103 6.034h17.794\" /> <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />", "🐢": "<path d=\"m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4z\" /> <path d=\"M4.82 7.9 8 10\" /> <path d=\"M15.18 7.9 12 10\" /> <path d=\"M16.93 10H20a2 2 0 0 1 0 4H2\" />", "✓": "<path d=\"M20 6 9 17l-5-5\" />", "✋": "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />", "🧤": "<path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />", "⚠": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />", "🎟": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /> <path d=\"M13 5v2\" /> <path d=\"M13 17v2\" /> <path d=\"M13 11v2\" />", "🛢": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\" /> <path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" />", "🔎": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />", "📴": "<path d=\"M12 20h.01\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" /> <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" /> <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" /> <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" /> <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" /> <path d=\"m2 2 20 20\" />", "📨": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" />", "🌊": "<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" /> <path d=\"M2 19q2.5 2 5 0t5 0 5 0 5 0\" /> <path d=\"M2 5q2.5 2 5 0t5 0 5 0 5 0\" />", "🖼": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /> <circle cx=\"9\" cy=\"9\" r=\"2\" /> <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "📞": "<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" />", "📏": "<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" /> <path d=\"m14.5 12.5 2-2\" /> <path d=\"m11.5 9.5 2-2\" /> <path d=\"m8.5 6.5 2-2\" /> <path d=\"m17.5 15.5 2-2\" />", "😕": "<path d=\"M15 10V9\" /> <path d=\"M9 10V9\" /> <path d=\"M9 16a5 5 0 0 1 6 0\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />", "🕒": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />", "🏙": "<path d=\"M10 12h4\" /> <path d=\"M10 8h4\" /> <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" /> <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" /> <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />", "⏳": "<path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "☀": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />", "🗂": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "🕸": "<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\" /> <path d=\"M18 12v.5\" /> <path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" /> <path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" /> <path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" /> <path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" />", "🥫": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "🚑": "<path d=\"M10 10H6\" /> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\" /> <path d=\"M8 8v4\" /> <path d=\"M9 18h6\" /> <circle cx=\"17\" cy=\"18\" r=\"2\" /> <circle cx=\"7\" cy=\"18\" r=\"2\" />", "🗺": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /> <path d=\"M15 5.764v15\" /> <path d=\"M9 3.236v15\" />", "🍔": "<path d=\"m2.37 11.223 8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777\" /> <path d=\"M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25\" /> <path d=\"M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9\" /> <path d=\"m6.67 15 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2\" /> <rect width=\"20\" height=\"4\" x=\"2\" y=\"11\" rx=\"1\" />", "👕": "<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" />", "👟": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />", "⌚": "<path d=\"M12 10v2.2l1.6 1\" /> <path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\" /> <path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" />", "🥉": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "🥈": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "🥇": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "🏅": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /> <path d=\"M11 12 5.12 2.2\" /> <path d=\"m13 12 5.88-9.8\" /> <path d=\"M8 7h8\" /> <circle cx=\"12\" cy=\"17\" r=\"5\" /> <path d=\"M12 18v-2h-.5\" />", "💎": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /> <path d=\"M2 9h20\" />", "🎉": "<path d=\"M10 2.015a3 3 0 0 1 .836 3.216\" /> <path d=\"M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2\" /> <path d=\"M15 2h.01\" /> <path d=\"M21 16h.01\" /> <path d=\"M22 11.764a3 3 0 0 0-4.246.247\" /> <path d=\"M22 7h.01\" /> <path d=\"M3.828 15.828 8.13 20.13\" /> <path d=\"m5.46 11.462 7.001 7\" /> <path d=\"M6 3h.01\" /> <path d=\"M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z\" />", "🚫": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M4.929 4.929 19.07 19.071\" />", "🧼": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\" /> <path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" />", "🍾": "<path d=\"M8 2h8\" /> <path d=\"M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2\" /> <path d=\"M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0\" />", "🧠": "<path d=\"M12 18V5\" /> <path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\" /> <path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\" /> <path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\" /> <path d=\"M18 18a4 4 0 0 0 2-7.465\" /> <path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\" /> <path d=\"M6 18a4 4 0 0 1-2-7.465\" /> <path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\" />", "👥": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" />", "📐": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />", "🔢": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\" /> <line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\" /> <line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\" /> <line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\" />", "📦": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" /> <path d=\"M12 22V12\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <path d=\"m7.5 4.27 9 5.15\" />", "🤝": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />", "⏱": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />", "🌐": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" />", "🔗": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /> <path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /> <path d=\"m9 15 6-6\" />", "🌑": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "☝": "<path d=\"M22 14a8 8 0 0 1-8 8\" /> <path d=\"M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" /> <path d=\"M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1\" /> <path d=\"M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10\" /> <path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />", "🌫": "<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 17H7\" /> <path d=\"M17 21H9\" />", "🎮": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /> <line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /> <line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /> <line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /> <path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\" />", "✨": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "⛱": "<path d=\"M12 13v7a2 2 0 0 0 4 0\" /> <path d=\"M12 2v2\" /> <path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\" />", "⚖": "<path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" />", "👶": "<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\" /> <path d=\"M15 12h.01\" /> <path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\" /> <path d=\"M9 12h.01\" />", "🏋": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" />", "🐾": "<circle cx=\"11\" cy=\"4\" r=\"2\" /> <circle cx=\"18\" cy=\"8\" r=\"2\" /> <circle cx=\"20\" cy=\"16\" r=\"2\" /> <path d=\"M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z\" />", "🟠": "<circle cx=\"12\" cy=\"12\" r=\"10\" />", "❌": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />", "👀": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />", "🚶": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />", "📡": "<path d=\"M18 12a6 6 0 0 0-6-6\" /> <path d=\"M2.824 10.459a8 8 0 0 0 10.717 10.717c.558-.276.623-1.012.183-1.452l-9.448-9.448c-.44-.44-1.176-.375-1.452.183\" /> <path d=\"M22 12A10 10 0 0 0 12 2\" /> <path d=\"m9 15 4-4\" />", "🤔": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" /> <path d=\"M12 17h.01\" />", "📅": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "📶": "<path d=\"M12 20h.01\" /> <path d=\"M2 8.82a15 15 0 0 1 20 0\" /> <path d=\"M5 12.859a10 10 0 0 1 14 0\" /> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />", "🏃": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />", "⌛": "<path d=\"M5 22h14\" /> <path d=\"M5 2h14\" /> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "✖": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "ⓘ": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "🎙": "<path d=\"M12 19v3\" /> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />", "🔊": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\" /> <path d=\"M16 9a5 5 0 0 1 0 6\" /> <path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\" />", "🍎": "<path d=\"M12 6.528V3a1 1 0 0 1 1-1\" /> <path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\" />", "💻": "<path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\" /> <path d=\"M20.054 15.987H3.946\" />", "⬇": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />", "⬆": "<path d=\"M12 2v13\" /> <path d=\"m16 6-4-4-4 4\" /> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" />", "➕": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "🔑": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "🔄": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" />", "🛰": "<path d=\"m13.5 6.5-3.148-3.148a1.205 1.205 0 0 0-1.704 0L6.352 5.648a1.205 1.205 0 0 0 0 1.704L9.5 10.5\" /> <path d=\"M16.5 7.5 19 5\" /> <path d=\"m17.5 10.5 3.148 3.148a1.205 1.205 0 0 1 0 1.704l-2.296 2.296a1.205 1.205 0 0 1-1.704 0L13.5 14.5\" /> <path d=\"M9 21a6 6 0 0 0-6-6\" /> <path d=\"M9.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l4.296-4.296a1.205 1.205 0 0 0 0-1.704l-2.296-2.296a1.205 1.205 0 0 0-1.704 0z\" />", "🔔": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "🚪": "<path d=\"m16 17 5-5-5-5\" /> <path d=\"M21 12H9\" /> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />", "📲": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /> <path d=\"M12 18h.01\" />", "🏛": "<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />", "📋": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />", "📤": "<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />", "💾": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\" /> <path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\" /> <path d=\"M7 3v4a1 1 0 0 0 1 1h7\" />", "✏": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" />", "🏃‍♂": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" />", "🔴": "<circle cx=\"12\" cy=\"12\" r=\"10\" />", "📥": "<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /> <path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\" />", "💬": "<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" />", "🧰": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "🔍": "<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />"};
+const ICON_CLS = {"🥉": "bronze", "🥈": "silver", "🥇": "gold", "🏅": "gold", "💎": "plat", "⭐": "star", "🚨": "danger", "🚑": "danger", "⚠": "warn", "🐢": "danger", "✅": "ok", "♻": "ok", "🟠": "warn", "🔴": "danger", "❌": "danger"};
+const ICON_RE = new RegExp("(" + Object.keys(ICON_SVG).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\uFE0F?", "g");
+const svgIcon = e => `<svg class="ic ${ICON_CLS[e] || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_SVG[e]}</svg>`;
+function iconize(root) {
+  if (!root || !root.querySelectorAll) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT|INPUT|TITLE)$/.test(p.nodeName) || p.closest("svg")) return NodeFilter.FILTER_REJECT;
+    ICON_RE.lastIndex = 0; return ICON_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  for (const n of list) {
+    const span = document.createElement("span"); span.className = "ics";
+    span.innerHTML = esc(n.nodeValue).replace(ICON_RE, (m, e) => svgIcon(e.replace(/\uFE0F/g, "")));
+    n.parentNode.replaceChild(span, n);
+  }
+  root.querySelectorAll("select option").forEach(o => { ICON_RE.lastIndex = 0; o.textContent = o.textContent.replace(ICON_RE, "").trim(); });
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) { if (n.nodeType === 1) iconize(n); else if (n.nodeType === 3 && n.parentNode) iconize(n.parentNode); } })
+  .observe(document.body, { childList: true, subtree: true });
+
+function toast(t, ms = 2600) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
+let LANG = store.get("smb_lang") || (/^ar/i.test(navigator.language || "") ? "ar" : "en");
+const T = (en, ar) => LANG === "ar" ? ar : en;
+function applyLang() { document.documentElement.lang = LANG; document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr"; $("#langBtn").textContent = LANG === "ar" ? "EN" : "ع"; $("#appName").textContent = T("Shop", "المتجر"); }
+function toggleLang() { LANG = LANG === "ar" ? "en" : "ar"; store.set("smb_lang", LANG); applyLang(); TOKEN ? draw() : login(); }
+const ERR = { login: ["Wrong username or password.", "اسم المستخدم أو كلمة المرور غير صحيحة."], locked: ["Too many tries. Wait 15 minutes.", "محاولات كثيرة. انتظر 15 دقيقة."],
+  uname: ["Username: 3–20 letters, numbers, _ or . (no spaces).", "اسم المستخدم: 3–20 حرفاً أو رقماً أو _ أو ."], upass: ["Password must be at least 6 letters.", "كلمة المرور 6 أحرف على الأقل."],
+  taken: ["That username is taken.", "اسم المستخدم مستخدم."], name: ["Write the shop name.", "اكتب اسم المتجر."], network: ["No connection. Try again.", "لا يوجد اتصال. حاول مرة أخرى."],
+  nocode: ["That code doesn't match this order.", "الرمز لا يطابق هذا الطلب."], photo: ["That photo could not be read. Try another.", "تعذّرت قراءة الصورة. جرّب أخرى."],
+  ai: ["The AI couldn't read it. Try a clearer photo or type the discounts.", "لم يستطع الذكاء الاصطناعي القراءة. جرّب صورة أوضح أو اكتب الخصومات."], noai: ["The AI isn't set up on the server.", "الذكاء الاصطناعي غير مفعّل في الخادم."],
+  offer: ["Write the item and the discount.", "اكتب المنتج والخصم."], big: ["The photo is too big.", "الصورة كبيرة جداً."], location: ["Location needed: allow it for this site.", "الموقع مطلوب: اسمح به لهذا الموقع."],
+  bad: ["The server is older than this site. Deploy the latest savemybeach-worker.js.", "الخادم أقدم من هذا الموقع. انشر أحدث نسخة من الخادم."] };
+const errT = e => ERR[e] ? T(...ERR[e]) : T("Something went wrong", "حدث خطأ") + " (" + e + ")";
+let TOKEN = store.get("ss_token"), H = null, tab = "orders", draft = [], loginMode = "signin", poll = null, known = new Set();
+async function api(action, data = {}) {
+  let r; try { r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "application/json", ...(TOKEN ? { Authorization: "Bearer " + TOKEN } : {}) }, body: JSON.stringify({ action, ...data }) }); }
+  catch { throw new Error("network"); }
+  const j = await r.json().catch(() => ({})); if (!j.ok) { if (j.error === "auth") { logout(); } throw new Error(j.error || "server"); } return j;
+}
+const ago = t => { const s = (Date.now() - t) / 1000; return s < 60 ? T("just now", "الآن") : s < 3600 ? T(Math.round(s / 60) + " min ago", "قبل " + Math.round(s / 60) + " د") : T(Math.round(s / 3600) + " h ago", "قبل " + Math.round(s / 3600) + " س"); };
+const here = () => new Promise((res, rej) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude }), () => rej(new Error("location")), { enableHighAccuracy: true, timeout: 15000 }) : rej(new Error("location")));
+const STATUS = { new: ["New", "جديد"], accepted: ["Preparing", "قيد التحضير"], onway: ["On the way", "في الطريق"], ready: ["Ready to collect", "جاهز للاستلام"], done: ["Done", "تم"], rejected: ["Rejected", "مرفوض"], cancelled: ["Cancelled", "ملغى"] };
+
+// ---------- login ----------
+function login(err) {
+  $("#outBtn").classList.add("hidden"); $("#shopName").textContent = "Save My Beach";
+  const m = loginMode;
+  main.innerHTML = `<div class="card"><div style="text-align:center"><div style="font-size:44px">🏪</div><h2>${T("Shops", "المتاجر")}</h2>
+    <p class="muted">${T("Get orders from people cleaning the beach. They pay with points for the discount, and the rest to you.", "استقبل طلبات من الناس الذين ينظفون الشاطئ. يدفعون الخصم بالنقاط والباقي لك.")}</p></div>
+    <div class="segtabs">${[["signin", T("Sign in", "دخول")], ["register", T("New shop", "متجر جديد")]].map(([k, t]) => `<button class="${m === k ? "on" : ""}" onclick="loginMode='${k}';login()">${t}</button>`).join("")}</div>
+    ${err ? `<p style="color:var(--red)"><b>${esc(err)}</b></p>` : ""}
+    ${m === "signin" ? `<label for="lu">${T("Username", "اسم المستخدم")}</label><input id="lu" autocapitalize="none" spellcheck="false" autocomplete="username">
+      <label for="lp">${T("Password", "كلمة المرور")}</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')signin()">
+      <button class="btn" onclick="signin()">${T("Sign in", "دخول")}</button>`
+    : `<label for="rn">${T("Shop name", "اسم المتجر")}</label><input id="rn" placeholder="Mirfa Beach Café">
+      <label for="ru">${T("Username", "اسم المستخدم")}</label><input id="ru" autocapitalize="none" spellcheck="false" autocomplete="username">
+      <label for="rp">${T("Password (6+ letters)", "كلمة المرور (6 أحرف أو أكثر)")}</label><input id="rp" type="password" autocomplete="new-password">
+      <p class="muted">📍 ${T("Stand at your shop: we save its location for deliveries.", "قف عند متجرك: نحفظ موقعه للتوصيل.")}</p>
+      <button class="btn coral" onclick="register()">${T("Create shop account", "إنشاء حساب المتجر")}</button>`}
+    <div class="demo"><span style="font-size:24px">🎮</span><div style="flex:1;text-align:start"><span class="muted">${T("Demo shop", "متجر تجريبي")}</span><br><b>demoshop</b> · <b>shop2026</b></div>
+      <button class="btn sm" style="flex:none;margin:0" onclick="signin('demoshop','shop2026')">${T("Try it", "جرّبه")}</button></div></div>`;
+}
+function saveLogin(r) { TOKEN = r.token; store.set("ss_token", TOKEN); start(); }
+async function signin(u, p) { try { saveLogin(await api("sh.signin", { user: u || $("#lu").value, pass: p || $("#lp").value })); } catch (e) { login(errT(e.message)); } }
+async function register() {
+  let at = {}; try { at = await here(); } catch {}
+  try { saveLogin(await api("sh.signup", { name: $("#rn").value, user: $("#ru").value, pass: $("#rp").value, ...at })); } catch (e) { login(errT(e.message)); }
+}
+function logout() { TOKEN = null; store.set("ss_token", null); clearInterval(poll); H = null; login(); }
+
+// ---------- main ----------
+async function load() { try { H = await api("sh.home"); } catch (e) { if (TOKEN) toast(errT(e.message)); return false; } return true; }
+async function start() { if (!await load()) return; known = new Set(H.orders.map(o => o.id)); draw(); clearInterval(poll); poll = setInterval(refresh, 10000); }
+async function refresh() {          // new orders every 10 s, with a beep
+  if (!TOKEN || !await load()) return;
+  const fresh = H.orders.filter(o => o.status === "new" && !known.has(o.id)); H.orders.forEach(o => known.add(o.id));
+  if (fresh.length) { beep(); toast("🔔 " + T("New order!", "طلب جديد!"), 4000); }
+  if (tab === "orders" && !document.activeElement?.matches("input")) draw();
+}
+function beep() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(); setTimeout(() => { o.stop(); a.close(); }, 350); navigator.vibrate?.(300); } catch {} }
+function draw() {
+  if (!H) return; $("#outBtn").classList.remove("hidden"); $("#shopName").textContent = H.shop.name;
+  const waiting = H.orders.filter(o => o.status === "new").length;
+  main.innerHTML = `${H.shop.demo ? `<div class="demobar">🎮 ${T("Demo shop: orders here come from the demo visitor account.", "متجر تجريبي: الطلبات هنا من حساب الزائر التجريبي.")}</div>` : ""}
+    <div class="tabs3">${[["orders", "📥 " + T("Orders", "الطلبات") + (waiting ? ` (${waiting})` : "")], ["offers", "🎁 " + T("Discounts", "الخصومات")], ["shop", "🏪 " + T("My shop", "متجري")]]
+      .map(([k, t]) => `<button class="${tab === k ? "on" : ""}" onclick="tab='${k}';draw()">${t}</button>`).join("")}</div>
+    ${tab === "orders" ? ordersView() : tab === "offers" ? offersView() : shopView()}`;
+}
+function ordersView() {
+  const open = H.orders.filter(o => !["done", "rejected", "cancelled"].includes(o.status)), old = H.orders.filter(o => !open.includes(o)).slice(0, 10);
+  const card = o => `<div class="order ${o.status}"><div class="row" style="align-items:center"><b style="flex:1">${esc(o.title)}</b><span class="ostat ${o.status}">${T(...STATUS[o.status])}</span></div>
+    <span class="muted">${o.mode === "deliver" ? "🛵 " + T("Deliver to the beach", "توصيل إلى الشاطئ") : "🚶 " + T("Pick-up at the shop", "استلام من المتجر")} · ${ago(o.time)}</span>
+    ${o.mode === "deliver" && o.spot ? `<p style="margin:6px 0">📍 ${esc(o.spot)}</p>` : ""}
+    ${o.mode === "deliver" && o.lat != null && !["done", "rejected", "cancelled"].includes(o.status) ? `<a class="btn ghost sm" style="display:inline-block;margin-top:6px" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}">🧭 ${T("Open the visitor’s pin in Maps", "افتح موقع الزائر في الخرائط")}</a>` : ""}
+    ${o.status === "new" ? `<div class="row"><button class="btn teal" onclick="move('${o.id}','accepted')">✓ ${T("Accept", "قبول")}</button><button class="btn ghost" onclick="move('${o.id}','rejected')">✖ ${T("Can't do it", "لا أستطيع")}</button></div>` : ""}
+    ${o.status === "accepted" ? `<button class="btn teal" onclick="move('${o.id}','${o.mode === "deliver" ? "onway" : "ready"}')">${o.mode === "deliver" ? "🛵 " + T("On the way", "في الطريق") : "✓ " + T("Ready to collect", "جاهز للاستلام")}</button>` : ""}
+    ${["accepted", "onway", "ready"].includes(o.status) ? `<div class="row" style="margin-top:8px"><input id="c_${o.id}" maxlength="6" placeholder="${T("Visitor’s code", "رمز الزائر")}" style="text-transform:uppercase;margin:0"><button class="btn sm" style="flex:none;margin:0" onclick="handOver('${o.id}')">✓ ${T("Handed over", "تم التسليم")}</button></div>
+      <p class="muted" style="font-size:13px">${T("Ask for the code on their phone, then take the rest of the price.", "اطلب الرمز من هاتفه ثم خذ باقي السعر.")}</p>` : ""}</div>`;
+  return `<div class="card"><h3>📥 ${T("Open orders", "طلبات مفتوحة")}</h3>${open.map(card).join("") || `<p class="muted">${T("No orders right now. This page checks every 10 seconds and beeps when one arrives.", "لا توجد طلبات الآن. تتحقق هذه الصفحة كل 10 ثوانٍ وتصدر صوتاً عند وصول طلب.")}</p>`}</div>
+    ${old.length ? `<div class="card"><h3>🕒 ${T("Earlier", "سابقاً")}</h3>${old.map(card).join("")}</div>` : ""}`;
+}
+async function move(id, status) { try { await api("sh.order", { id, status }); await load(); draw(); } catch (e) { toast(errT(e.message)); } }
+async function handOver(id) { const code = ($("#c_" + id).value || "").trim().toUpperCase(); try { await api("sh.order", { id, status: "done", code }); toast("✅ " + T("Done!", "تم!")); await load(); draw(); } catch (e) { toast(errT(e.message)); } }
+
+function offersView() {
+  return `<div class="card"><h3>📷 ${T("Add discounts from a photo", "أضف خصومات من صورة")}</h3>
+      <p class="muted">${T("Take a photo of your menu, brochure or poster. The AI fills in the list below; you check it and publish.", "صوّر قائمتك أو كتيّبك أو ملصقك. يملأ الذكاء الاصطناعي القائمة أدناه، وأنت تراجعها وتنشرها.")}</p>
+      <label class="btn ghost">📷 ${T("Choose a photo", "اختر صورة")}<input type="file" accept="image/*" class="hidden" onchange="scan(this)"></label>
+      <h3 style="margin-top:14px">✏️ ${T("Discounts to publish", "خصومات للنشر")}</h3>
+      <div id="drafts">${(draft.length ? draft : [{ item: "", disc: "" }]).map((o, i) => `<div class="draft"><input value="${esc(o.item)}" placeholder="${T("Item, e.g. Burger", "المنتج، مثل برجر")}" oninput="setD(${i},'item',this.value)"><input value="${esc(o.disc)}" placeholder="30% off" oninput="setD(${i},'disc',this.value)"><button class="btn ghost sm" style="margin:0" onclick="draft.splice(${i},1);draw()">✖</button></div>`).join("")}</div>
+      <button class="btn ghost sm" onclick="draft.push({item:'',disc:''});draw()">➕ ${T("Add a line", "أضف سطراً")}</button>
+      <button class="btn coral" onclick="publish()">⬆ ${T("Publish", "نشر")}</button>
+      <p class="muted" style="font-size:13px">⭐ ${T("The app sets fair points for each discount.", "التطبيق يحدد نقاطاً عادلة لكل خصم.")}</p></div>
+    <div class="card"><h3>🎁 ${T("Live discounts", "الخصومات المنشورة")}</h3>${H.offers.map(o => `<div class="item"><div><b>${esc(o.title)}</b><br><span class="muted">⭐ ${o.cost}</span></div><button class="btn ghost sm" onclick="removeOffer('${o.id}')">🗑️</button></div>`).join("") || `<p class="muted">${T("None yet.", "لا يوجد بعد.")}</p>`}</div>`;
+}
+function setD(i, k, v) { if (!draft.length) draft.push({ item: "", disc: "" }); draft[i][k] = v; }
+function shrink(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onerror = rej; im.onload = () => {
+  const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = im.naturalWidth * k | 0; c.height = im.naturalHeight * k | 0;
+  c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); let q = .82, d = c.toDataURL("image/jpeg", q); while (d.length > 1300000 && q > .4) { q -= .08; d = c.toDataURL("image/jpeg", q); } URL.revokeObjectURL(u); res(d); }; im.src = u; }); }
+async function scan(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return; toast("⏳ " + T("Reading the photo…", "جارٍ قراءة الصورة…"), 6000);
+  try { const r = await api("sh.scan", { photo: await shrink(f) }); if (!r.draft.length) return toast(errT("ai"), 4000);
+    draft = draft.filter(o => o.item || o.disc).concat(r.draft); toast("✅ " + T(`Found ${r.draft.length}. Check and publish.`, `وجدت ${r.draft.length}. راجعها ثم انشر.`), 4000); draw(); }
+  catch (e) { toast(errT(e.message), 4000); }
+}
+async function publish() {
+  const list = draft.filter(o => o.item.trim() && o.disc.trim()); if (!list.length) return toast(errT("offer"));
+  try { const r = await api("sh.offerSave", { offers: list }); draft = []; toast("✅ " + T(`${r.saved} published`, `تم نشر ${r.saved}`)); await load(); draw(); } catch (e) { toast(errT(e.message)); }
+}
+async function removeOffer(id) { if (!confirm(T("Delete this discount?", "حذف هذا الخصم؟"))) return; try { await api("sh.offerRemove", { id }); await load(); draw(); } catch (e) { toast(errT(e.message)); } }
+
+function shopView() {
+  const s = H.shop, st = H.stats;
+  return `<div class="card"><h3>📊 ${T("This month", "هذا الشهر")}</h3>
+      <div class="stats"><div><b>${st.orders}</b><span>${T("orders", "طلبات")}</span></div><div><b>${st.done}</b><span>${T("done", "مكتملة")}</span></div><div><b>${st.fee} AED</b><span>${T("Save My Beach fee", "رسوم أنقذ شاطئي")}</span></div></div>
+      <p class="muted" style="font-size:13px">${T(`You pay ${st.feeEach} AED only for each completed order.`, `تدفع ${st.feeEach} درهم فقط عن كل طلب مكتمل.`)}</p></div>
+    <div class="card"><h3>🏪 ${esc(s.name)}</h3>
+      <p>${s.lat != null ? "📍 " + T("Location saved", "تم حفظ الموقع") : "⚠️ " + T("No location yet: visitors can't see you on the map.", "لا يوجد موقع بعد: لا يراك الزوار على الخريطة.")}</p>
+      <button class="btn ghost" onclick="setPlace()">📍 ${T("I'm at the shop: save this location", "أنا عند المتجر: احفظ هذا الموقع")}</button>
+      <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" style="width:22px;height:22px;margin:0" ${s.delivery ? "checked" : ""} onchange="setDelivery(this.checked)"> 🛵 ${T("We deliver to the beach (up to 10 km)", "نوصّل إلى الشاطئ (حتى 10 كم)")}</label></div>`;
+}
+async function setPlace() { try { const at = await here(); await api("sh.settings", at); toast("📍 ✓"); await load(); draw(); } catch (e) { toast(errT(e.message)); } }
+async function setDelivery(on) { try { await api("sh.settings", { delivery: on }); await load(); } catch (e) { toast(errT(e.message)); } }
+
+applyLang(); TOKEN ? start() : login();
+</script>
+</body>
+</html>
