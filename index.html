@@ -210,6 +210,8 @@ function login(err) {
     : `<label for="rn">${T("Shop name", "اسم المتجر")}</label><input id="rn" placeholder="Mirfa Beach Café">
       <label for="ru">${T("Username", "اسم المستخدم")}</label><input id="ru" autocapitalize="none" spellcheck="false" autocomplete="username">
       <label for="rp">${T("Password (6+ letters)", "كلمة المرور (6 أحرف أو أكثر)")}</label><input id="rp" type="password" autocomplete="new-password">
+      <label for="rw">${T("WhatsApp number (optional)", "رقم واتساب (اختياري)")}</label><input id="rw" type="tel" inputmode="tel" placeholder="050 123 4567">
+      <label for="rs">${T("Website (optional)", "الموقع الإلكتروني (اختياري)")}</label><input id="rs" type="url" inputmode="url" autocapitalize="none" placeholder="www.myshop.ae">
       <p class="muted">📍 ${T("Stand at your shop: we save its location for deliveries.", "قف عند متجرك: نحفظ موقعه للتوصيل.")}</p>
       <button class="btn coral" onclick="register()">${T("Create shop account", "إنشاء حساب المتجر")}</button>`}
     <div class="demo"><span style="font-size:24px">🎮</span><div style="flex:1;text-align:start"><span class="muted">${T("Demo shop", "متجر تجريبي")}</span><br><b>demoshop</b> · <b>shop2026</b></div>
@@ -219,7 +221,7 @@ function saveLogin(r) { TOKEN = r.token; store.set("ss_token", TOKEN); start(); 
 async function signin(u, p) { try { saveLogin(await api("sh.signin", { user: u || $("#lu").value, pass: p || $("#lp").value })); } catch (e) { login(errT(e.message)); } }
 async function register() {
   let at = {}; try { at = await here(); } catch {}
-  try { saveLogin(await api("sh.signup", { name: $("#rn").value, user: $("#ru").value, pass: $("#rp").value, ...at })); } catch (e) { login(errT(e.message)); }
+  try { saveLogin(await api("sh.signup", { name: $("#rn").value, user: $("#ru").value, pass: $("#rp").value, whatsapp: $("#rw").value, website: $("#rs").value, ...at })); } catch (e) { login(errT(e.message)); }
 }
 function logout() { TOKEN = null; store.set("ss_token", null); clearInterval(poll); H = null; login(); }
 
@@ -292,9 +294,14 @@ function shopView() {
     <div class="card"><h3>🏪 ${esc(s.name)}</h3>
       <p>${s.lat != null ? "📍 " + T("Location saved", "تم حفظ الموقع") : "⚠️ " + T("No location yet: visitors can't see you on the map.", "لا يوجد موقع بعد: لا يراك الزوار على الخريطة.")}</p>
       <button class="btn ghost" onclick="setPlace()">📍 ${T("I'm at the shop: save this location", "أنا عند المتجر: احفظ هذا الموقع")}</button>
+      <label for="sw">${T("WhatsApp number (optional)", "رقم واتساب (اختياري)")}</label><input id="sw" type="tel" inputmode="tel" value="${esc(s.whatsapp)}" placeholder="050 123 4567">
+      <label for="ss">${T("Website (optional)", "الموقع الإلكتروني (اختياري)")}</label><input id="ss" type="url" inputmode="url" autocapitalize="none" value="${esc(s.website)}" placeholder="www.myshop.ae">
+      <button class="btn ghost" onclick="saveContact()">💾 ${T("Save contact", "حفظ التواصل")}</button>
+      <p class="muted" style="font-size:13px">${T("Visitors see these under your discounts. Leave empty if you don't have them.", "يراها الزوار تحت خصوماتك. اتركها فارغة إن لم تكن لديك.")}</p>
       <label style="display:flex;gap:10px;align-items:center;margin-top:12px"><input type="checkbox" style="width:22px;height:22px;margin:0" ${s.delivery ? "checked" : ""} onchange="setDelivery(this.checked)"> 🛵 ${T("We deliver to the beach (up to 10 km)", "نوصّل إلى الشاطئ (حتى 10 كم)")}</label></div>`;
 }
 async function setPlace() { try { const at = await here(); await api("sh.settings", at); toast("📍 ✓"); await load(); draw(); } catch (e) { toast(errT(e.message)); } }
+async function saveContact() { try { await api("sh.settings", { whatsapp: $("#sw").value, website: $("#ss").value }); toast("💾 ✓"); await load(); draw(); } catch (e) { toast(errT(e.message)); } }
 async function setDelivery(on) { try { await api("sh.settings", { delivery: on }); await load(); } catch (e) { toast(errT(e.message)); } }
 
 applyLang(); TOKEN ? start() : login();
